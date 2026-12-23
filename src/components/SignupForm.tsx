@@ -13,23 +13,18 @@ export default function SignupForm() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<SignupInput>({
-    // サーバの Server Action と同じスキーマで検証する
     resolver: zodResolver(signupSchema),
   });
 
-  // handleSubmit は、スキーマの検証が通ったときだけ onSubmit を呼ぶ
   const onSubmit = async (data: SignupInput) => {
     const result = await signup(data);
 
-    // 成功したら Server Action が /teams へ redirect するので、ここに来るのは失敗したときだけ
     if (result?.error) {
-      // root のエラーは、次に送信したときに自動で消える
       setError('root', { message: result.error });
     }
   };
 
   return (
-    // noValidate: ブラウザの検証（type="email" など）を止めて、zod のエラー文言を出す
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
       {errors.root?.message && (
         <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">
