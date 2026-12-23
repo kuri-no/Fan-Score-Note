@@ -1,4 +1,19 @@
-// TODO: 仮の Route Handler。チケット 04 で実装する
-export function GET() {
-  return new Response('Not Implemented', { status: 501 });
+import { type NextRequest, NextResponse } from 'next/server';
+import { createClient } from '@/lib/supabase/server';
+
+export async function GET(request: NextRequest) {
+  const code = request.nextUrl.searchParams.get('code');
+
+  if (code) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+    if (!error) {
+      return NextResponse.redirect(new URL('/teams', request.url));
+    }
+
+    console.error('Google ログインのセッションへの交換に失敗しました', error);
+  }
+
+  return NextResponse.redirect(new URL('/login', request.url));
 }
