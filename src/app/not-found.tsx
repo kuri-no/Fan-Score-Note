@@ -1,6 +1,6 @@
+import PageButton from '@/components/button/PageButton';
 import Inner from '@/components/layout/Inner';
 import Main from '@/components/layout/Main';
-import PageButton from '@/components/PageButton';
 
 export default function NotFound() {
   return (

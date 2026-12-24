@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import GoogleButton from '@/components/GoogleButton';
+import GoogleButton from '@/components/button/GoogleButton';
+import SignupForm from '@/components/form/SignupForm';
 import Inner from '@/components/layout/Inner';
 import Main from '@/components/layout/Main';
-import SignupForm from '@/components/SignupForm';
 import { getCurrentUserId } from '@/lib/dal/auth';
 
 export default async function SignupPage() {

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import GoogleButton from '@/components/GoogleButton';
-import LoginForm from '@/components/LoginForm';
+import GoogleButton from '@/components/button/GoogleButton';
+import LoginForm from '@/components/form/LoginForm';
 import Inner from '@/components/layout/Inner';
 import Main from '@/components/layout/Main';
 import { getCurrentUserId } from '@/lib/dal/auth';

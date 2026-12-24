@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { signup } from '@/actions/auth';
-import PageButton from '@/components/PageButton';
+import PageButton from '@/components/button/PageButton';
 import PageLink from '@/components/PageLink';
 import { type SignupInput, signupSchema } from '@/lib/validations/auth';
 
@@ -71,7 +71,7 @@ export default function SignupForm() {
         )}
       </div>
 
-      <PageButton type="submit" variant="full" text={isSubmitting ? '登録中…' : '登録する'} disabled={isSubmitting} />
+      <PageButton type="submit" variant="full" text="登録する" loading={isSubmitting} />
 
       <p className="text-center text-xs">
         アカウントをお持ちの方は <PageLink href="/login" text="ログイン" />
