@@ -2,12 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import {
-  type LoginInput,
-  loginSchema,
-  type SignupInput,
-  signupSchema,
-} from '@/lib/validations/auth';
+import { type LoginInput, loginSchema, type SignupInput, signupSchema } from '@/lib/validations/auth';
 
 // signup
 export async function signup(input: SignupInput): Promise<{ error: string } | undefined> {

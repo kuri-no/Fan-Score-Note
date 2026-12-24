@@ -1,11 +1,6 @@
 'use client';
 
-export default function ErrorPage({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <main className="mx-auto max-w-md p-8 text-center">
       <h1 className="text-xl font-bold">エラーが発生しました</h1>

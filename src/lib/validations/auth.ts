@@ -6,9 +6,7 @@ const emailSchema = z.email('有効なメールアドレスを入力してくだ
 // signup
 export const signupSchema = z.object({
   email: emailSchema,
-  password: z
-    .string()
-    .min(PASSWORD_MIN_LENGTH, `パスワードは${PASSWORD_MIN_LENGTH}文字以上で入力してください`),
+  password: z.string().min(PASSWORD_MIN_LENGTH, `パスワードは${PASSWORD_MIN_LENGTH}文字以上で入力してください`),
 });
 
 export type SignupInput = z.infer<typeof signupSchema>;
