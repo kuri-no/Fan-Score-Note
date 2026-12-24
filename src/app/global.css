@@ -21,10 +21,10 @@
   --color-score-top: #2563eb;
   --radius-base: 12px;
   --radius-sm: 8px;
-  /* 中身の幅 + 左右の余白（20px × 2） */
+  --ease-base: cubic-bezier(0.33, 1, 0.68, 1);
+  /* inner */
   --container-inner: calc(1080px + 40px);
   --container-inner-narrow: calc(720px + 40px);
-  --ease-base: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 @layer base {
