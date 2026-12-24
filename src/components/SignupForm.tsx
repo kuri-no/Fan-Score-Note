@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { signup } from '@/actions/auth';
 import PageButton from '@/components/PageButton';
+import PageLink from '@/components/PageLink';
 import { type SignupInput, signupSchema } from '@/lib/validations/auth';
 
 export default function SignupForm() {
@@ -25,14 +26,14 @@ export default function SignupForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
       {errors.root?.message && (
         <p role="alert" className="rounded-sm border border-danger bg-white p-3 text-sm text-danger">
           {errors.root.message}
         </p>
       )}
 
-      <div className="flex flex-col gap-2">
+      <div className="grid gap-2">
         <label htmlFor="email" className="text-sm font-bold">
           メールアドレス
         </label>
@@ -51,7 +52,7 @@ export default function SignupForm() {
         )}
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="grid gap-2">
         <label htmlFor="password" className="text-sm font-bold">
           パスワード
         </label>
@@ -70,16 +71,10 @@ export default function SignupForm() {
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="h-11 rounded-sm bg-primary px-4 text-sm font-bold text-white transition-colors duration-400 ease-base hover:bg-primary-dark disabled:opacity-50"
-      >
-        {isSubmitting ? '登録中…' : '登録する'}
-      </button>
+      <PageButton type="submit" variant="full" text={isSubmitting ? '登録中…' : '登録する'} disabled={isSubmitting} />
 
       <p className="text-center text-xs">
-        アカウントをお持ちの方は <PageButton href="/login" text="ログイン" />
+        アカウントをお持ちの方は <PageLink href="/login" text="ログイン" />
       </p>
     </form>
   );

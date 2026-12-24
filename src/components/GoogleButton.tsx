@@ -28,11 +28,11 @@ export default function GoogleButton({ text }: GoogleButtonProps) {
   };
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="grid gap-1">
       <button
         type="button"
         onClick={handleClick}
-        className="relative flex h-11 items-center justify-center rounded-sm border border-bg-deep bg-white px-4 text-sm font-bold text-primary transition-colors duration-400 ease-base hover:bg-bg"
+        className="relative grid h-11 place-items-center rounded-sm border border-bg-deep bg-white px-4 text-sm font-bold text-primary transition-colors duration-400 ease-base hover:bg-bg"
       >
         <Image src="/google.svg" alt="" width={24} height={24} className="absolute left-2" />
         {text}
