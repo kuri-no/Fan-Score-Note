@@ -1,18 +1,24 @@
 'use client';
 
-export default function ErrorPage({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+import { useTransition } from 'react';
+import PageButton from '@/components/button/PageButton';
+import Inner from '@/components/layout/Inner';
+import Main from '@/components/layout/Main';
+import PageLink from '@/components/PageLink';
+
+export default function ErrorPage({ retry }: { error: unknown; retry: () => void }) {
+  const [isPending, startTransition] = useTransition();
+
   return (
-    <main className="mx-auto max-w-md p-8 text-center">
-      <h1 className="text-xl font-bold">エラーが発生しました</h1>
-      <p className="mt-2 text-sm text-gray-600">時間をおいてもう一度お試しください。</p>
-      <button type="button" onClick={reset} className="mt-6 rounded border px-4 py-2">
-        再読み込み
-      </button>
-    </main>
+    <Main variant="center">
+      <Inner variant="narrow">
+        <div className="grid justify-items-center text-center">
+          <h1 className="text-2xl font-bold">エラーが発生しました</h1>
+          <p className="mt-2 text-muted">時間をおいて、もう一度お試しください。</p>
+          <PageButton text="再読み込み" className="mt-6" loading={isPending} onClick={() => startTransition(() => retry())} />
+          <PageLink href="/" text="トップへ" className="mt-4 text-sm" />
+        </div>
+      </Inner>
+    </Main>
   );
 }

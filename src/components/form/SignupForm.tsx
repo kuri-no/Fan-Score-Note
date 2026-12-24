@@ -1,9 +1,10 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { signup } from '@/actions/auth';
+import PageButton from '@/components/button/PageButton';
+import PageLink from '@/components/PageLink';
 import { type SignupInput, signupSchema } from '@/lib/validations/auth';
 
 export default function SignupForm() {
@@ -25,15 +26,15 @@ export default function SignupForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
       {errors.root?.message && (
-        <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-sm border border-danger bg-white p-3 text-sm text-danger">
           {errors.root.message}
         </p>
       )}
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="email" className="text-sm font-medium">
+      <div className="grid gap-2">
+        <label htmlFor="email" className="text-sm font-bold">
           メールアドレス
         </label>
         <input
@@ -41,18 +42,18 @@ export default function SignupForm() {
           type="email"
           autoComplete="email"
           aria-invalid={errors.email ? true : undefined}
-          className="rounded border px-3 py-2"
+          className="h-12 rounded-sm border border-bg-deep bg-white px-3 text-base outline-none transition-colors duration-200 ease-base focus:border-primary aria-invalid:border-danger"
           {...register('email')}
         />
         {errors.email?.message && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-xs text-danger">
             {errors.email.message}
           </p>
         )}
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="password" className="text-sm font-medium">
+      <div className="grid gap-2">
+        <label htmlFor="password" className="text-sm font-bold">
           パスワード
         </label>
         <input
@@ -60,29 +61,20 @@ export default function SignupForm() {
           type="password"
           autoComplete="new-password"
           aria-invalid={errors.password ? true : undefined}
-          className="rounded border px-3 py-2"
+          className="h-12 rounded-sm border border-bg-deep bg-white px-3 text-base outline-none transition-colors duration-200 ease-base focus:border-primary aria-invalid:border-danger"
           {...register('password')}
         />
         {errors.password?.message && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-xs text-danger">
             {errors.password.message}
           </p>
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
-      >
-        {isSubmitting ? '登録中…' : '新規登録'}
-      </button>
+      <PageButton type="submit" variant="full" text="登録する" loading={isSubmitting} />
 
-      <p className="text-center text-sm">
-        アカウントをお持ちの方は
-        <Link href="/login" className="underline">
-          ログイン
-        </Link>
+      <p className="text-center text-xs">
+        アカウントをお持ちの方は <PageLink href="/login" text="ログイン" />
       </p>
     </form>
   );

@@ -1,13 +1,14 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-type GoogleLoginButtonProps = {
+type GoogleButtonProps = {
   text: string;
 };
 
-export default function GoogleLoginButton({ text }: GoogleLoginButtonProps) {
+export default function GoogleButton({ text }: GoogleButtonProps) {
   const [error, setError] = useState<string | null>(null);
 
   const handleClick = async () => {
@@ -27,12 +28,17 @@ export default function GoogleLoginButton({ text }: GoogleLoginButtonProps) {
   };
 
   return (
-    <div className="flex flex-col gap-1">
-      <button type="button" onClick={handleClick} className="rounded border px-4 py-2">
+    <div className="grid gap-1">
+      <button
+        type="button"
+        onClick={handleClick}
+        className="relative grid h-11 place-items-center rounded-sm border border-bg-deep bg-white px-4 text-sm font-bold text-primary transition-colors duration-400 ease-base hover:bg-bg"
+      >
+        <Image src="/google.svg" alt="" width={24} height={24} className="absolute left-2" />
         {text}
       </button>
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}
