@@ -37,7 +37,7 @@ export async function login(input: LoginInput): Promise<{ error: string } | unde
 
   if (error) {
     if (error.code === 'invalid_credentials') {
-      return { error: 'メールアドレスまたはパスワードが違います' };
+      return { error: 'メールアドレスまたはパスワードが正しくありません' };
     }
     console.error('ログインに失敗しました', error);
     return { error: 'ログインに失敗しました。時間をおいて再度お試しください' };

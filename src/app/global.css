@@ -8,11 +8,12 @@
 @theme {
   --color-primary: #2f486d;
   --color-primary-pale: #e3e8f0;
+  --color-primary-dark: #223148;
   --color-bg: #faf6f1;
   --color-bg-dark: #f3eae0;
   --color-bg-deep: #d2c7b8;
-  --color-text: #000;
-  --color-text-muted: #5a6478;
+  --color-text: #333;
+  --color-muted: #5a6478;
   --color-danger: #dc2626;
   --color-score-low: #dc2626;
   --color-score-mid: #887400;
@@ -31,5 +32,10 @@
     color: var(--color-text);
     background: var(--color-bg);
     -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
