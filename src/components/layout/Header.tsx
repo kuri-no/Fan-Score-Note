@@ -14,10 +14,10 @@ export default function Header({ variant }: HeaderProps) {
   return (
     <header className="sticky top-0 z-10 bg-bg-dark shadow-sm">
       <Inner>
-        <div className="flex h-15 items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3 h-16">
           <Link
             href={isGuest ? '/' : '/teams'}
-            className="font-en text-xl font-bold transition-opacity duration-400 ease-base hover:opacity-80 max-md:text-base"
+            className="font-en text-xl font-bold text-primary transition-opacity duration-400 ease-base hover:opacity-80 max-md:text-base"
           >
             Fan Score Note
           </Link>

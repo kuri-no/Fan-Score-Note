@@ -17,14 +17,14 @@ export default async function Home() {
 
       <Main>
         <Inner>
-          <section className="grid grid-cols-[1fr_1.1fr] items-center gap-6 max-md:grid-cols-1">
+          <section className="grid grid-cols-[auto_1fr] items-center gap-24 max-md:grid-cols-1">
             <div>
               <h1 className="text-5xl leading-tight font-bold text-primary max-md:text-3xl max-md:leading-snug">
                 観た試合を、
                 <br />
                 採点で残そう。
               </h1>
-              <p className="mt-4 max-w-[400px] text-muted">欧州サッカーの選手を、試合ごとに同じ項目で採点。あとから選手ごとに振り返れます。</p>
+              <p className="mt-4 max-w-[400px] text-muted">欧州サッカーの選手を、試合ごとに同じ項目で採点。<br />あとから選手ごとに振り返れます。</p>
             </div>
 
             {/* TODO: 仮の内容。採点の機能ができたら、DB の採点を表示する */}
@@ -34,17 +34,17 @@ export default async function Home() {
                   <Image src="/icon_2.svg" alt="" width={48} height={48} className="rounded-full bg-primary-pale p-3" />
                   <div>
                     <p className="font-en font-bold">R. Silva</p>
-                    <p className="font-en text-xs text-muted">MCI</p>
+                    <p className="font-en text-xs font-semibold text-muted">MCI</p>
                   </div>
                   <p className="grid size-12 place-items-center rounded-full bg-score-good font-en text-xl font-bold text-white">7.5</p>
                 </div>
                 <p className="mt-2 text-xs text-muted">攻撃 4 / 守備 3</p>
-                <p className="mt-1 text-sm">後半の運動量が落ちなかった。守備の切り替えが早い。</p>
+                <p className="mt-2 text-sm">後半の運動量が落ちなかった。守備の切り替えが早い。</p>
               </div>
             </div>
           </section>
 
-          <ul className="mt-12 grid grid-cols-3 gap-6 border-t border-bg-deep pt-12 max-md:mt-8 max-md:grid-cols-1 max-md:pt-6">
+          <ul className="mt-12 grid grid-cols-3 gap-6 border-t border-bg-deep pt-6 max-md:mt-8 max-md:grid-cols-1 max-md:pt-6">
             <li className="grid content-start gap-3 max-md:grid-cols-[auto_1fr]">
               <div className="grid size-11 place-items-center rounded-sm bg-primary-pale">
                 <Image src="/icon_1.svg" alt="" width={20} height={20} />
