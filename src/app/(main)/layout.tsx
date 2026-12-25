@@ -1,7 +1,17 @@
 import type { ReactNode } from 'react';
+import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/Header';
 import Main from '@/components/layout/Main';
+import { requireUser } from '@/lib/dal/auth';
 
-// TODO: 仮のレイアウト。チケット 05 で実装する
-export default function MainLayout({ children }: { children: ReactNode }) {
-  return <Main>{children}</Main>;
+export default async function MainLayout({ children }: { children: ReactNode }) {
+  await requireUser();
+
+  return (
+    <>
+      <Header />
+      <Main>{children}</Main>
+      <Footer />
+    </>
+  );
 }

@@ -14,7 +14,7 @@ export default function NotFound() {
             <br className="hidden max-md:block" />
             データが存在しません。
           </p>
-          <PageButton href="/teams" text="チーム一覧へ" className="mt-6" />
+          <PageButton href="/" text="トップへ" className="mt-6" />
         </div>
       </Inner>
     </Main>

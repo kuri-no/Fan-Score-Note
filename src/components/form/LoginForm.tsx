@@ -28,7 +28,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
       {errors.root?.message && (
-        <p role="alert" className="rounded-sm border border-danger bg-white p-3 text-sm text-danger">
+        <p role="alert" className="p-3 border border-danger rounded-sm bg-white text-sm text-danger">
           {errors.root.message}
         </p>
       )}
@@ -42,7 +42,7 @@ export default function LoginForm() {
           type="email"
           autoComplete="email"
           aria-invalid={errors.email ? true : undefined}
-          className="h-12 rounded-sm border border-bg-deep bg-white px-3 text-base outline-none transition-colors duration-200 ease-base focus:border-primary aria-invalid:border-danger"
+          className="h-12 px-3 border border-bg-deep rounded-sm bg-white text-base outline-none transition-colors duration-200 ease-base focus:border-primary aria-invalid:border-danger"
           {...register('email')}
         />
         {errors.email?.message && (
@@ -61,7 +61,7 @@ export default function LoginForm() {
           type="password"
           autoComplete="current-password"
           aria-invalid={errors.password ? true : undefined}
-          className="h-12 rounded-sm border border-bg-deep bg-white px-3 text-base outline-none transition-colors duration-200 ease-base focus:border-primary aria-invalid:border-danger"
+          className="h-12 px-3 border border-bg-deep rounded-sm bg-white text-base outline-none transition-colors duration-200 ease-base focus:border-primary aria-invalid:border-danger"
           {...register('password')}
         />
         {errors.password?.message && (
