@@ -17,7 +17,7 @@ const inter = Inter({
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja" className={`${notoSansJp.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body className="flex flex-col min-h-dvh">{children}</body>
     </html>
   );
 }

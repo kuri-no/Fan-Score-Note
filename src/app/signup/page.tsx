@@ -18,9 +18,9 @@ export default async function SignupPage() {
             Fan Score Note
           </Link>
 
-          <div className="mt-6 w-full max-w-[400px] rounded-base border border-bg-deep bg-white p-6 shadow-sm">
+          <div className="w-full max-w-[400px] mt-6 p-6 border border-bg-deep rounded-base bg-white shadow-sm">
             <h1 className="text-center text-2xl font-bold">新規登録</h1>
-            <div className="mt-6 grid gap-4">
+            <div className="grid gap-4 mt-6">
               <GoogleButton text="Googleで登録" />
 
               <p className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-xs text-muted before:h-px before:bg-bg-deep after:h-px after:bg-bg-deep">
