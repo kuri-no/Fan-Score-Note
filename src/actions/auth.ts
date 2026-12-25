@@ -45,3 +45,13 @@ export async function login(input: LoginInput): Promise<{ error: string } | unde
 
   redirect('/teams');
 }
+
+// logout
+export async function logout(): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signOut({ scope: 'local' });
+
+  if (error) console.error('ログアウトの処理でエラーが発生しました', error);
+
+  redirect('/login');
+}
