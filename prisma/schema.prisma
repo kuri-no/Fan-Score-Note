@@ -1,10 +1,74 @@
-// 接続先の URL は prisma.config.ts に書く（Prisma 7 の仕様）
-
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+// 大会
+model Competition {
+  id Int @id @default(autoincrement())
+  apiId Int @unique
+  name String
+  imageUrl String
+  matches Match[]
+}
+
+// チーム
+model Team {
+  id Int @id @default(autoincrement())
+  apiId Int @unique
+  name String
+  imageUrl String
+  homeMatches Match[] @relation("HomeTeam")
+  awayMatches Match[] @relation("AwayTeam")
+  appearances Appearance[]
+}
+
+// 試合
+model Match {
+  id Int @id @default(autoincrement())
+  apiId Int @unique
+  season Int
+  kickoffAt DateTime @db.Timestamptz(3)
+  status String
+  homeScore Int?
+  awayScore Int?
+  playersSyncedAt DateTime? @db.Timestamptz(3)
+  competitionId Int
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Restrict)
+  homeTeamId Int
+  homeTeam Team @relation("HomeTeam", fields: [homeTeamId], references: [id], onDelete: Restrict)
+  awayTeamId Int
+  awayTeam Team @relation("AwayTeam", fields: [awayTeamId], references: [id], onDelete: Restrict)
+  appearances Appearance[]
+}
+
+// 選手
+// 移籍があるので所属チームは持たず、「その試合でのチーム」で表す
+model Player {
+  id Int @id @default(autoincrement())
+  apiId Int @unique
+  name String
+  imageUrl String?
+  appearances Appearance[]
+}
+
+// 出場記録
+// 1 分でも出場した選手だけを保存する
+model Appearance {
+  id Int @id @default(autoincrement())
+  position String
+  isStarter Boolean
+  minutes Int
+  matchId Int
+  match Match @relation(fields: [matchId], references: [id], onDelete: Restrict)
+  playerId Int
+  player Player @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  teamId Int
+  team Team @relation(fields: [teamId], references: [id], onDelete: Restrict)
+
+  @@unique([matchId, playerId])
 }

@@ -1,5 +1,6 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { type LoginInput, loginSchema, type SignupInput, signupSchema } from '@/lib/validations/auth';
@@ -44,6 +45,24 @@ export async function login(input: LoginInput): Promise<{ error: string } | unde
   }
 
   redirect('/teams');
+}
+
+// google
+export async function loginWithGoogle(): Promise<{ error: string } | undefined> {
+  const origin = (await headers()).get('origin');
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: `${origin}/auth/callback` },
+  });
+
+  if (error) {
+    console.error('Google ログインの開始に失敗しました', error);
+    return { error: 'Google ログインを開始できませんでした。時間をおいて再度お試しください' };
+  }
+
+  redirect(data.url);
 }
 
 // logout
