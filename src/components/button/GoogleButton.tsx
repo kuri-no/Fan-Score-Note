@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
+import { loginWithGoogle } from '@/actions/auth';
 
 type GoogleButtonProps = {
   text: string;
@@ -14,17 +14,8 @@ export default function GoogleButton({ text }: GoogleButtonProps) {
   const handleClick = async () => {
     setError(null);
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${location.origin}/auth/callback`,
-      },
-    });
-
-    if (error) {
-      setError('Google ログインを開始できませんでした。時間をおいて再度お試しください');
-    }
+    const result = await loginWithGoogle();
+    if (result?.error) setError(result.error);
   };
 
   return (
