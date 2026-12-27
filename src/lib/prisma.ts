@@ -10,7 +10,6 @@ function createPrismaClient() {
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
-// 開発時のホットリロードでモジュールが再評価されても、接続が増えないように globalThis に保持する
 const globalForPrisma = globalThis as unknown as {
   prisma?: ReturnType<typeof createPrismaClient>;
 };

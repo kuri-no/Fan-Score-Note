@@ -26,14 +26,17 @@ export type ApiMatchPlayers = {
   }[];
 };
 
+// PlanError
+// 現在のプランでは取れないデータを頼んだときのエラー
+export class PlanError extends Error {}
+
 // extractResponse
 // API-Football は失敗しても HTTP 200（成功）を返すことがあるので、errors の中身で判断する
-export function extractResponse<T>(body: ApiBody<T>): T[] {
-  if (Object.keys(body.errors).length > 0) {
-    throw new Error(`API-Football がエラーを返しました: ${JSON.stringify(body.errors)}`);
-  }
+export function extractResponse<T>({ errors, response }: ApiBody<T>): T[] {
+  if ('plan' in errors) throw new PlanError(JSON.stringify(errors));
+  if (Object.keys(errors).length > 0) throw new Error(`API-Football のエラー: ${JSON.stringify(errors)}`);
 
-  return body.response;
+  return response;
 }
 
 // toMatchStatus

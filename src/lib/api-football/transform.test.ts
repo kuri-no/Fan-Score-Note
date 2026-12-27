@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { type ApiMatch, type ApiMatchPlayers, extractResponse, toAppearances, toMatch, toMatchStatus } from './transform';
+import { type ApiMatch, type ApiMatchPlayers, extractResponse, PlanError, toAppearances, toMatch, toMatchStatus } from './transform';
 
 // ApiMatch
 const apiMatch: ApiMatch = {
@@ -30,6 +30,11 @@ describe('extractResponse', () => {
     const body = { errors: { plan: 'Free plans do not have access to this season' }, response: [] };
 
     expect(() => extractResponse(body)).toThrow('Free plans do not have access to this season');
+  });
+
+  test('プランの制限だけを PlanError として区別する', () => {
+    expect(() => extractResponse({ errors: { plan: '制限' }, response: [] })).toThrow(PlanError);
+    expect(() => extractResponse({ errors: { requests: '回数の上限' }, response: [] })).not.toThrow(PlanError);
   });
 });
 

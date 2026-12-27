@@ -9,3 +9,10 @@ export async function fetchMatches(competitionApiId: number, season: number): Pr
 
   return matches.map(toMatch);
 }
+
+// 大会の年度の一覧を、新しい順に取得する。今のプランでは試合を取れない年度も含まれる
+export async function fetchSeasons(competitionApiId: number): Promise<number[]> {
+  const leagues = await fetchApi<{ seasons: { year: number }[] }>('/leagues', { id: competitionApiId });
+
+  return leagues.flatMap(({ seasons }) => seasons.map(({ year }) => year)).sort((a, b) => b - a);
+}
