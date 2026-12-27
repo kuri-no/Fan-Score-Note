@@ -1,6 +1,3 @@
-// アプリで使う自前の型。API-Football のレスポンスの形は、このフォルダの外に出さない
-
-// 採点できるか（終了したか）だけを区別する。開始前、試合中、延期などはすべて UNFINISHED
 export type MatchStatus = 'FINISHED' | 'UNFINISHED';
 
 export type CompetitionData = {
@@ -27,7 +24,6 @@ export type MatchData = {
   awayTeam: TeamData;
 };
 
-// その試合に 1 分でも出場した選手
 export type AppearanceData = {
   teamApiId: number;
   position: string;

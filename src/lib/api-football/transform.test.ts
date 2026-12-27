@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest';
-import { type ApiFixture, type ApiFixturePlayers, extractResponse, toAppearances, toMatch, toMatchStatus } from './transform';
+import { type ApiMatch, type ApiMatchPlayers, extractResponse, toAppearances, toMatch, toMatchStatus } from './transform';
 
-const fixture: ApiFixture = {
+// ApiMatch
+const apiMatch: ApiMatch = {
   fixture: { id: 1208021, date: '2024-08-16T19:00:00+00:00', status: { short: 'FT' } },
   league: { id: 39, name: 'Premier League', logo: 'https://media.api-sports.io/football/leagues/39.png', season: 2024 },
   teams: {
@@ -11,23 +12,15 @@ const fixture: ApiFixture = {
   goals: { home: 1, away: 0 },
 };
 
-function createPlayer(id: number, minutes: number | null, substitute: boolean): ApiFixturePlayers['players'][number] {
+// createPlayer
+function createPlayer(id: number, minutes: number | null, substitute: boolean): ApiMatchPlayers['players'][number] {
   return {
     player: { id, name: `選手${id}`, photo: `https://media.api-sports.io/football/players/${id}.png` },
     statistics: [{ games: { minutes, position: 'M', substitute } }],
   };
 }
 
-describe('toMatchStatus', () => {
-  test.each(['FT', 'AET', 'PEN'])('%s は終了', short => {
-    expect(toMatchStatus(short)).toBe('FINISHED');
-  });
-
-  test.each(['NS', 'TBD', '1H', 'HT', '2H', 'PST', 'CANC'])('%s は終了していない', short => {
-    expect(toMatchStatus(short)).toBe('UNFINISHED');
-  });
-});
-
+// extractResponse
 describe('extractResponse', () => {
   test('errors が空の配列なら response を返す', () => {
     expect(extractResponse({ errors: [], response: [1, 2] })).toEqual([1, 2]);
@@ -40,9 +33,21 @@ describe('extractResponse', () => {
   });
 });
 
+// toMatchStatus
+describe('toMatchStatus', () => {
+  test.each(['FT', 'AET', 'PEN'])('%s は終了', short => {
+    expect(toMatchStatus(short)).toBe('FINISHED');
+  });
+
+  test.each(['NS', 'TBD', '1H', 'HT', '2H', 'PST', 'CANC'])('%s は終了していない', short => {
+    expect(toMatchStatus(short)).toBe('UNFINISHED');
+  });
+});
+
+// toMatch
 describe('toMatch', () => {
   test('終了した試合を、大会とチームを含む自前の型に変換する', () => {
-    expect(toMatch(fixture)).toEqual({
+    expect(toMatch(apiMatch)).toEqual({
       apiId: 1208021,
       season: 2024,
       kickoffAt: new Date('2024-08-16T19:00:00Z'),
@@ -57,8 +62,8 @@ describe('toMatch', () => {
 
   test('開始前の試合は、スコアが null のままになる', () => {
     const match = toMatch({
-      ...fixture,
-      fixture: { ...fixture.fixture, status: { short: 'NS' } },
+      ...apiMatch,
+      fixture: { ...apiMatch.fixture, status: { short: 'NS' } },
       goals: { home: null, away: null },
     });
 
@@ -66,6 +71,7 @@ describe('toMatch', () => {
   });
 });
 
+// toAppearances
 describe('toAppearances', () => {
   test('先発と途中出場だけを残し、出場しなかった控えを除く', () => {
     const appearances = toAppearances([

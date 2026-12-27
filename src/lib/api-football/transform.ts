@@ -1,25 +1,24 @@
-import type { AppearanceData, MatchData, MatchStatus } from './types';
+import type { AppearanceData, MatchData, MatchStatus } from '@/types/api-football';
 
-// API-Football のレスポンスの型（使う項目だけ）
-
-// エラーがないときは errors が空の配列、あるときはオブジェクトになる
+// ApiBody
 export type ApiBody<T> = {
   errors: unknown[] | Record<string, string>;
   response: T[];
 };
 
+// ApiTeam
 type ApiTeam = { id: number; name: string; logo: string };
 
-// GET /fixtures
-export type ApiFixture = {
+// ApiMatch
+export type ApiMatch = {
   fixture: { id: number; date: string; status: { short: string } };
   league: { id: number; name: string; logo: string; season: number };
   teams: { home: ApiTeam; away: ApiTeam };
   goals: { home: number | null; away: number | null };
 };
 
-// GET /fixtures/players（チームごとに 1 件）
-export type ApiFixturePlayers = {
+// ApiMatchPlayers
+export type ApiMatchPlayers = {
   team: { id: number };
   players: {
     player: { id: number; name: string; photo: string | null };
@@ -27,14 +26,8 @@ export type ApiFixturePlayers = {
   }[];
 };
 
-// FT: 90 分で終了、AET: 延長で終了、PEN: PK 戦で終了
-const FINISHED_STATUSES = ['FT', 'AET', 'PEN'];
-
-export function toMatchStatus(short: string): MatchStatus {
-  return FINISHED_STATUSES.includes(short) ? 'FINISHED' : 'UNFINISHED';
-}
-
-// プランの制限などのエラーは HTTP 200 で返るため、errors の中身で判定する
+// extractResponse
+// API-Football は失敗しても HTTP 200（成功）を返すことがあるので、errors の中身で判断する
 export function extractResponse<T>(body: ApiBody<T>): T[] {
   if (Object.keys(body.errors).length > 0) {
     throw new Error(`API-Football がエラーを返しました: ${JSON.stringify(body.errors)}`);
@@ -43,7 +36,15 @@ export function extractResponse<T>(body: ApiBody<T>): T[] {
   return body.response;
 }
 
-export function toMatch({ fixture, league, teams, goals }: ApiFixture): MatchData {
+// toMatchStatus
+const FINISHED_STATUSES = ['FT', 'AET', 'PEN'];
+
+export function toMatchStatus(short: string): MatchStatus {
+  return FINISHED_STATUSES.includes(short) ? 'FINISHED' : 'UNFINISHED';
+}
+
+// toMatch
+export function toMatch({ fixture, league, teams, goals }: ApiMatch): MatchData {
   return {
     apiId: fixture.id,
     season: league.season,
@@ -57,8 +58,8 @@ export function toMatch({ fixture, league, teams, goals }: ApiFixture): MatchDat
   };
 }
 
-// 出場しなかった控えの選手（minutes が null）は除く
-export function toAppearances(teams: ApiFixturePlayers[]): AppearanceData[] {
+// toAppearances
+export function toAppearances(teams: ApiMatchPlayers[]): AppearanceData[] {
   return teams.flatMap(({ team, players }) =>
     players.flatMap(({ player, statistics }) => {
       const games = statistics[0]?.games;
