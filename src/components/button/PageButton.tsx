@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Spinner from '@/components/button/Spinner';
+import Loading from '@/components/Loading';
 
 type PageButtonProps = {
   href?: string;
@@ -26,7 +26,7 @@ export default function PageButton({ href, text, variant, className, type = 'but
 
   return (
     <button type={type} disabled={disabled || loading} aria-busy={loading} onClick={onClick} className={buttonClassName}>
-      {loading && <Spinner />}
+      {loading && <Loading />}
       {text}
     </button>
   );
