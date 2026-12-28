@@ -3,7 +3,11 @@ import Inner from '@/components/layout/Inner';
 import TeamCard from '@/components/TeamCard';
 import { getTeamsByLeague } from '@/lib/dal/teams';
 
-export default async function TeamsPage({ searchParams }: PageProps<'/teams'>) {
+type TeamsProps = {
+  searchParams: Promise<{ league?: string | string[] }>;
+};
+
+export default async function Teams({ searchParams }: TeamsProps) {
   const { league: leagueSlug } = await searchParams;
   const leagues = await getTeamsByLeague();
   const selectedLeague = leagues.find(({ slug }) => slug === leagueSlug) ?? leagues[0];
