@@ -29,7 +29,6 @@ export default function Header({ variant }: HeaderProps) {
             </div>
           ) : (
             <nav className="flex items-center gap-6 max-md:gap-3">
-              <PageLink href="/teams" text="チーム" className="text-sm max-md:text-xs" />
               <PageLink href="/mypage" text="マイページ" className="text-sm max-md:text-xs" />
               <LogoutButton />
             </nav>
