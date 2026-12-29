@@ -8,7 +8,7 @@ import { getCurrentUserId } from '@/lib/dal/auth';
 
 export default async function LoginPage() {
   const userId = await getCurrentUserId();
-  if (userId) redirect('/teams');
+  if (userId) redirect('/teams/');
 
   return (
     <Main variant="center">

@@ -17,7 +17,7 @@ export default function LeagueSelect({ leagues, selectedSlug }: LeagueSelectProp
   const handleChange = (slug: string) => {
     startTransition(() => {
       setOptimisticSlug(slug);
-      router.replace(`/teams?league=${slug}`);
+      router.replace(`/teams/?league=${slug}`);
     });
   };
 

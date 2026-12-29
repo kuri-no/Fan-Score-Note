@@ -26,7 +26,7 @@ export default async function Teams({ searchParams }: TeamsProps) {
           <ul className="grid grid-cols-4 gap-3 mt-3 max-md:grid-cols-2">
             {selectedLeague.teams.map(({ id, name, imageUrl }) => (
               <li key={id} className="grid">
-                <TeamCard href={`/teams/${id}`} text={name} src={imageUrl} />
+                <TeamCard href={`/teams/${id}/`} text={name} src={imageUrl} />
               </li>
             ))}
           </ul>

@@ -9,7 +9,7 @@ import { getCurrentUserId } from '@/lib/dal/auth';
 
 export default async function Home() {
   const userId = await getCurrentUserId();
-  if (userId) redirect('/teams');
+  if (userId) redirect('/teams/');
 
   return (
     <>
@@ -94,7 +94,7 @@ export default async function Home() {
                   <dd className="font-en font-bold">demosample</dd>
                 </div>
               </dl>
-              <PageButton href="/login" variant="full" text="デモアカウントでログイン画面へ" className="mt-3" />
+              <PageButton href="/login/" variant="full" text="デモアカウントでログイン画面へ" className="mt-3" />
             </div>
           </div>
         </Inner>

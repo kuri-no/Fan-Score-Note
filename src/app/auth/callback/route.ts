@@ -9,11 +9,11 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
-      return NextResponse.redirect(new URL('/teams', request.url));
+      return NextResponse.redirect(new URL('/teams/', request.url));
     }
 
     console.error('Google ログインのセッションへの交換に失敗しました', error);
   }
 
-  return NextResponse.redirect(new URL('/login', request.url));
+  return NextResponse.redirect(new URL('/login/', request.url));
 }
