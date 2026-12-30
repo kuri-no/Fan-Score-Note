@@ -41,7 +41,7 @@ export default async function MatchDetail({ params }: MatchDetailProps) {
             <Image src={homeTeam.imageUrl} className="size-12 object-contain" width={48} height={48} alt="" unoptimized />
             <p className="text-center text-sm font-bold font-en">{homeTeam.name}</p>
           </div>
-          <p className="text-3xl font-bold font-en max-md:text-3xl">
+          <p className="text-3xl font-bold font-en">
             {homeScore} - {awayScore}
           </p>
           <div className="grid justify-items-center gap-2">
