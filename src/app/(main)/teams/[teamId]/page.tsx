@@ -51,14 +51,14 @@ export default async function TeamDetail({ params }: TeamDetailProps) {
       </div>
 
       {matchItems.length > 0 ? (
-        <>
-          <ul className="grid gap-2 mt-6">{matchItems.slice(0, INITIAL_COUNT)}</ul>
+        <div className="mt-6">
+          <ul className="grid gap-2">{matchItems.slice(0, INITIAL_COUNT)}</ul>
           {matchItems.length > INITIAL_COUNT && (
             <MoreButton>
               <ul className="grid gap-2 mt-2">{matchItems.slice(INITIAL_COUNT)}</ul>
             </MoreButton>
           )}
-        </>
+        </div>
       ) : (
         <p className="mt-6 text-muted">試合のデータがまだありません</p>
       )}

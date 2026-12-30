@@ -14,15 +14,14 @@ export default async function Teams({ searchParams }: TeamsProps) {
 
   return (
     <Inner>
-      <h1 className="text-3xl leading-tight font-bold text-primary-dark">チームを選ぶ</h1>
-      <p className="mt-2 text-muted">採点したい試合のチームを選んでください</p>
+      <div>
+        <h1 className="text-3xl leading-tight font-bold text-primary-dark">チームを選ぶ</h1>
+        <p className="mt-2 text-muted">採点したい試合のチームを選んでください</p>
+      </div>
 
       {selectedLeague && (
-        <>
-          <div className="mt-6">
-            <LeagueSelect leagues={leagues.map(({ slug, name }) => ({ slug, name }))} selectedSlug={selectedLeague.slug} />
-          </div>
-
+        <div className="mt-6">
+          <LeagueSelect leagues={leagues.map(({ slug, name }) => ({ slug, name }))} selectedSlug={selectedLeague.slug} />
           <ul className="grid grid-cols-4 gap-3 mt-3 max-md:grid-cols-2">
             {selectedLeague.teams.map(({ id, name, imageUrl }) => (
               <li key={id} className="grid">
@@ -30,7 +29,7 @@ export default async function Teams({ searchParams }: TeamsProps) {
               </li>
             ))}
           </ul>
-        </>
+        </div>
       )}
     </Inner>
   );
