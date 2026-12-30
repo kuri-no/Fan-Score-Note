@@ -1,20 +1,20 @@
 import 'server-only';
 
 import { requireUser } from '@/lib/dal/auth';
+import { getLatestSeason, toLeagueSlug } from '@/lib/dal/matches';
 import { prisma } from '@/lib/prisma';
 import { LEAGUE_IDS } from '@/lib/sync';
 
 export async function getTeamsByLeague() {
   await requireUser();
 
-  const leagueMatches = { competition: { apiId: { in: LEAGUE_IDS } } };
-  const { _max } = await prisma.match.aggregate({ where: leagueMatches, _max: { season: true } });
-  if (_max.season === null) return [];
+  const season = await getLatestSeason();
+  if (season === null) return [];
 
   // 入れ替え戦のみ出場したチームは除外
   const leagueTeams = await prisma.match.groupBy({
     by: ['competitionId', 'homeTeamId'],
-    where: { ...leagueMatches, season: _max.season },
+    where: { competition: { apiId: { in: LEAGUE_IDS } }, season },
     having: { homeTeamId: { _count: { gt: 1 } } },
   });
 
@@ -31,6 +31,6 @@ export async function getTeamsByLeague() {
     .sort((a, b) => LEAGUE_IDS.indexOf(a.apiId) - LEAGUE_IDS.indexOf(b.apiId))
     .map(({ id, name }) => {
       const teamIds = new Set(leagueTeams.filter(({ competitionId }) => competitionId === id).map(({ homeTeamId }) => homeTeamId));
-      return { id, name, slug: name.toLowerCase().replaceAll(' ', '-'), teams: teams.filter(team => teamIds.has(team.id)) };
+      return { id, name, slug: toLeagueSlug(name), teams: teams.filter(team => teamIds.has(team.id)) };
     });
 }
