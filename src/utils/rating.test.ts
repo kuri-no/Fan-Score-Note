@@ -1,3 +1,18 @@
-import { test } from 'vitest';
+import { describe, expect, test } from 'vitest';
+import { getScoreLevel } from './rating';
 
-test.todo('採点の純粋関数のテスト（チケット 14 で書く）');
+describe('getScoreLevel', () => {
+  test('採点した数字を4段階に振り分ける', () => {
+    expect(getScoreLevel(5)).toBe('low');
+    expect(getScoreLevel(5.5)).toBe('low');
+    expect(getScoreLevel(6)).toBe('mid');
+    expect(getScoreLevel(6.5)).toBe('mid');
+    expect(getScoreLevel(7)).toBe('mid');
+    expect(getScoreLevel(7.5)).toBe('good');
+    expect(getScoreLevel(8)).toBe('good');
+    expect(getScoreLevel(8.5)).toBe('good');
+    expect(getScoreLevel(9)).toBe('top');
+    expect(getScoreLevel(9.5)).toBe('top');
+    expect(getScoreLevel(10)).toBe('top');
+  });
+});
