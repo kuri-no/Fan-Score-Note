@@ -12,7 +12,7 @@ type TeamDetailProps = {
   params: Promise<{ teamId: string }>;
 };
 
-export default async function TeamsDetail({ params }: TeamDetailProps) {
+export default async function TeamDetail({ params }: TeamDetailProps) {
   const { teamId } = await params;
   const team = await getTeamWithMatches(Number(teamId));
   if (!team) notFound();
