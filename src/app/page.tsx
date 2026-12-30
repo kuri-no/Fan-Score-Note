@@ -54,7 +54,7 @@ export default async function Home() {
                 <Image src="/icon_1.svg" width={20} height={20} alt="" />
               </div>
               <div>
-                <h2 className="mt-3 text-xl font-bold max-md:mt-0 max-md:text-base">選手を採点</h2>
+                <h2 className="mt-3 text-xl font-bold text-primary-dark max-md:mt-0 max-md:text-base">選手を採点</h2>
                 <p className="mt-1 text-muted">総合点と攻撃・守備の2項目で選手を採点</p>
               </div>
             </li>
@@ -63,7 +63,7 @@ export default async function Home() {
                 <Image src="/icon_2.svg" width={20} height={20} alt="" />
               </div>
               <div>
-                <h2 className="mt-3 text-xl font-bold max-md:mt-0 max-md:text-base">感想も一緒に</h2>
+                <h2 className="mt-3 text-xl font-bold text-primary-dark max-md:mt-0 max-md:text-base">感想も一緒に</h2>
                 <p className="mt-1 text-muted">印象に残ったプレーをメモして、記憶が薄れる前に残せます。</p>
               </div>
             </li>
@@ -72,7 +72,7 @@ export default async function Home() {
                 <Image src="/icon_3.svg" width={20} height={20} alt="" />
               </div>
               <div>
-                <h2 className="mt-3 text-xl font-bold max-md:mt-0 max-md:text-base">選手ごとに振り返る</h2>
+                <h2 className="mt-3 text-xl font-bold text-primary-dark max-md:mt-0 max-md:text-base">選手ごとに振り返る</h2>
                 <p className="mt-1 text-muted">採点は試合日の順に並び、シーズンを通した変化が分かります。</p>
               </div>
             </li>
@@ -87,11 +87,11 @@ export default async function Home() {
               <dl className="grid gap-2 p-3 rounded-sm bg-bg text-sm">
                 <div className="flex justify-between gap-3">
                   <dt className="font-medium text-muted">メールアドレス</dt>
-                  <dd className="font-en font-bold">demo@sample.com</dd>
+                  <dd className="font-en font-bold text-primary-dark">demo@sample.com</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="font-medium text-muted">パスワード</dt>
-                  <dd className="font-en font-bold">demosample</dd>
+                  <dd className="font-en font-bold text-primary-dark">demosample</dd>
                 </div>
               </dl>
               <PageButton href="/login/" variant="full" text="デモアカウントでログイン画面へ" className="mt-3" />

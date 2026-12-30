@@ -23,7 +23,7 @@ export default function GoogleButton({ text }: GoogleButtonProps) {
       <button
         type="button"
         onClick={handleClick}
-        className="relative grid place-items-center h-11 px-4 border border-bg-deep rounded-sm bg-white text-sm font-bold text-primary transition-colors duration-400 ease-base hover:bg-bg"
+        className="relative grid place-items-center h-11 px-4 border border-bg-deep rounded-sm bg-white text-sm font-bold transition-colors duration-400 ease-base hover:bg-bg"
       >
         <Image src="/google.svg" className="absolute left-2" width={24} height={24} alt="" />
         {text}
