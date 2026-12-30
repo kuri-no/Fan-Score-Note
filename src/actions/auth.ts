@@ -23,7 +23,7 @@ export async function signup(input: SignupInput): Promise<{ error: string } | un
     return { error: '新規登録に失敗しました。時間をおいて再度お試しください' };
   }
 
-  redirect('/teams');
+  redirect('/teams/');
 }
 
 // login
@@ -44,7 +44,7 @@ export async function login(input: LoginInput): Promise<{ error: string } | unde
     return { error: 'ログインに失敗しました。時間をおいて再度お試しください' };
   }
 
-  redirect('/teams');
+  redirect('/teams/');
 }
 
 // google
@@ -72,5 +72,5 @@ export async function logout(): Promise<void> {
 
   if (error) console.error('ログアウトの処理でエラーが発生しました', error);
 
-  redirect('/login');
+  redirect('/login/');
 }

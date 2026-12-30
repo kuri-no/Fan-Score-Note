@@ -74,7 +74,7 @@ export default function LoginForm() {
       <PageButton type="submit" variant="full" text="ログイン" loading={isSubmitting} />
 
       <p className="text-center text-xs">
-        アカウントをお持ちでない方は <PageLink href="/signup" text="新規登録" />
+        アカウントをお持ちでない方は <PageLink href="/signup/" text="新規登録" />
       </p>
     </form>
   );

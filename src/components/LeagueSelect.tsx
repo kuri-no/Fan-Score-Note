@@ -17,7 +17,7 @@ export default function LeagueSelect({ leagues, selectedSlug }: LeagueSelectProp
   const handleChange = (slug: string) => {
     startTransition(() => {
       setOptimisticSlug(slug);
-      router.replace(`/teams?league=${slug}`);
+      router.replace(`/teams/?league=${slug}`);
     });
   };
 
@@ -27,7 +27,7 @@ export default function LeagueSelect({ leagues, selectedSlug }: LeagueSelectProp
         aria-label="リーグ"
         value={optimisticSlug}
         onChange={event => handleChange(event.target.value)}
-        className="w-50 h-12 pl-3 pr-10 border border-bg-deep rounded-sm bg-white bg-[url(/arrow-down.svg)] bg-position-[right_12px_center] bg-no-repeat appearance-none cursor-pointer text-base font-bold font-en text-primary-dark outline-none transition-colors duration-200 ease-base focus:border-primary"
+        className="w-50 h-12 pl-3 pr-10 border border-bg-deep rounded-sm bg-white bg-[url(/arrow-select.svg)] bg-position-[right_12px_center] bg-no-repeat appearance-none cursor-pointer text-base font-bold font-en outline-none transition-colors duration-200 ease-base focus:border-primary"
       >
         {leagues.map(({ slug, name }) => (
           <option key={slug} value={slug}>

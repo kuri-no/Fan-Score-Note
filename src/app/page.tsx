@@ -9,7 +9,7 @@ import { getCurrentUserId } from '@/lib/dal/auth';
 
 export default async function Home() {
   const userId = await getCurrentUserId();
-  if (userId) redirect('/teams');
+  if (userId) redirect('/teams/');
 
   return (
     <>
@@ -35,7 +35,7 @@ export default async function Home() {
             <div className="p-12 border border-bg-deep rounded-base bg-bg-dark max-md:p-4">
               <div className="p-4 border border-bg-deep rounded-base bg-white">
                 <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
-                  <Image src="/icon_3.svg" alt="" width={48} height={48} className="p-3 rounded-full bg-primary-pale" />
+                  <Image src="/icon_3.svg" className="p-3 rounded-full bg-primary-pale" width={48} height={48} alt="" />
                   <div>
                     <p className="font-en font-bold">R. Silva</p>
                     <p className="font-en text-xs font-semibold text-muted">MCI</p>
@@ -51,28 +51,28 @@ export default async function Home() {
           <ul className="grid grid-cols-3 gap-6 mt-12 pt-6 border-t border-bg-deep max-md:grid-cols-1">
             <li className="max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-3">
               <div className="grid place-items-center size-11 rounded-sm bg-primary-pale">
-                <Image src="/icon_1.svg" alt="" width={20} height={20} />
+                <Image src="/icon_1.svg" width={20} height={20} alt="" />
               </div>
               <div>
-                <h2 className="mt-3 text-xl font-bold max-md:mt-0 max-md:text-base">選手を採点</h2>
+                <h2 className="mt-3 text-xl font-bold text-primary-dark max-md:mt-0 max-md:text-base">選手を採点</h2>
                 <p className="mt-1 text-muted">総合点と攻撃・守備の2項目で選手を採点</p>
               </div>
             </li>
             <li className="max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-3">
               <div className="grid place-items-center size-11 rounded-sm bg-primary-pale">
-                <Image src="/icon_2.svg" alt="" width={20} height={20} />
+                <Image src="/icon_2.svg" width={20} height={20} alt="" />
               </div>
               <div>
-                <h2 className="mt-3 text-xl font-bold max-md:mt-0 max-md:text-base">感想も一緒に</h2>
+                <h2 className="mt-3 text-xl font-bold text-primary-dark max-md:mt-0 max-md:text-base">感想も一緒に</h2>
                 <p className="mt-1 text-muted">印象に残ったプレーをメモして、記憶が薄れる前に残せます。</p>
               </div>
             </li>
             <li className="max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-3">
               <div className="grid place-items-center size-11 rounded-sm bg-primary-pale">
-                <Image src="/icon_3.svg" alt="" width={20} height={20} />
+                <Image src="/icon_3.svg" width={20} height={20} alt="" />
               </div>
               <div>
-                <h2 className="mt-3 text-xl font-bold max-md:mt-0 max-md:text-base">選手ごとに振り返る</h2>
+                <h2 className="mt-3 text-xl font-bold text-primary-dark max-md:mt-0 max-md:text-base">選手ごとに振り返る</h2>
                 <p className="mt-1 text-muted">採点は試合日の順に並び、シーズンを通した変化が分かります。</p>
               </div>
             </li>
@@ -87,14 +87,14 @@ export default async function Home() {
               <dl className="grid gap-2 p-3 rounded-sm bg-bg text-sm">
                 <div className="flex justify-between gap-3">
                   <dt className="font-medium text-muted">メールアドレス</dt>
-                  <dd className="font-en font-bold">demo@sample.com</dd>
+                  <dd className="font-en font-bold text-primary-dark">demo@sample.com</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="font-medium text-muted">パスワード</dt>
-                  <dd className="font-en font-bold">demosample</dd>
+                  <dd className="font-en font-bold text-primary-dark">demosample</dd>
                 </div>
               </dl>
-              <PageButton href="/login" variant="full" text="デモアカウントでログイン画面へ" className="mt-3" />
+              <PageButton href="/login/" variant="full" text="デモアカウントでログイン画面へ" className="mt-3" />
             </div>
           </div>
         </Inner>

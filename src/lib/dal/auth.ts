@@ -16,7 +16,7 @@ export const getCurrentUserId = cache(async (): Promise<string | null> => {
 export async function requireUser(): Promise<string> {
   const userId = await getCurrentUserId();
 
-  if (!userId) redirect('/login');
+  if (!userId) redirect('/login/');
 
   return userId;
 }
