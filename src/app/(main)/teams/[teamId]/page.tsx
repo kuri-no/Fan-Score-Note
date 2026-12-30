@@ -23,7 +23,7 @@ export default async function TeamDetail({ params }: TeamDetailProps) {
     return (
       <li key={id}>
         <MatchCard
-          href={`/matches/${id}/`}
+          href={`/teams/${team.id}/matches/${id}/`}
           kickoffAt={kickoffAt}
           competition={competition.name}
           opponent={isHome ? awayTeam : homeTeam}
