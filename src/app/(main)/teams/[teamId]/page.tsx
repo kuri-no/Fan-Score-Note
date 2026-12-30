@@ -1,9 +1,12 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import BackLink from '@/components/BackLink';
+import MoreButton from '@/components/button/MoreButton';
 import Inner from '@/components/layout/Inner';
 import MatchCard from '@/components/MatchCard';
 import { getTeamWithMatches } from '@/lib/dal/matches';
+
+const INITIAL_COUNT = 20;
 
 type TeamsDetailProps = {
   params: Promise<{ teamId: string }>;
@@ -13,6 +16,23 @@ export default async function TeamsDetail({ params }: TeamsDetailProps) {
   const { teamId } = await params;
   const team = await getTeamWithMatches(Number(teamId));
   if (!team) notFound();
+
+  const matchItems = team.matches.map(({ id, kickoffAt, competition, homeTeam, awayTeam, homeScore, awayScore }) => {
+    const isHome = homeTeam.id === team.id;
+
+    return (
+      <li key={id}>
+        <MatchCard
+          href={`/matches/${id}/`}
+          kickoffAt={kickoffAt}
+          competition={competition.name}
+          opponent={isHome ? awayTeam : homeTeam}
+          isHome={isHome}
+          score={`${homeScore} - ${awayScore}`}
+        />
+      </li>
+    );
+  });
 
   return (
     <Inner>
@@ -30,25 +50,15 @@ export default async function TeamsDetail({ params }: TeamsDetailProps) {
         </div>
       </div>
 
-      {team.matches.length > 0 ? (
-        <ul className="grid gap-2 mt-6">
-          {team.matches.map(({ id, kickoffAt, competition, homeTeam, awayTeam, homeScore, awayScore }) => {
-            const isHome = homeTeam.id === team.id;
-
-            return (
-              <li key={id}>
-                <MatchCard
-                  href={`/matches/${id}/`}
-                  kickoffAt={kickoffAt}
-                  competition={competition.name}
-                  opponent={isHome ? awayTeam : homeTeam}
-                  isHome={isHome}
-                  score={`${homeScore} - ${awayScore}`}
-                />
-              </li>
-            );
-          })}
-        </ul>
+      {matchItems.length > 0 ? (
+        <>
+          <ul className="grid gap-2 mt-6">{matchItems.slice(0, INITIAL_COUNT)}</ul>
+          {matchItems.length > INITIAL_COUNT && (
+            <MoreButton>
+              <ul className="grid gap-2 mt-2">{matchItems.slice(INITIAL_COUNT)}</ul>
+            </MoreButton>
+          )}
+        </>
       ) : (
         <p className="mt-6 text-muted">試合のデータがまだありません</p>
       )}
