@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { getScoreLevel } from './rating';
 
 describe('getScoreLevel', () => {
-  test('採点した数字を4段階に振り分ける', () => {
+  test('採点したスコアを4段階に振り分ける', () => {
     expect(getScoreLevel(5)).toBe('low');
     expect(getScoreLevel(5.5)).toBe('low');
     expect(getScoreLevel(6)).toBe('mid');
