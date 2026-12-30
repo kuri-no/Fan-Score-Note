@@ -121,7 +121,7 @@ async function saveMatches(matches: MatchData[]) {
   return { createdMatches, updatedMatches };
 }
 
-// 終了した試合のうち、出場選手が未取得の試合を新しい順に取得する
+// 終了した試合のうち、出場選手と監督が未取得の試合を新しい順に取得する
 async function syncPlayers(season: number, leagueTeamApiIds: Set<number>) {
   const targets = await prisma.match.findMany({
     where: { season, status: 'FINISHED', playersSyncedAt: null },
@@ -145,15 +145,16 @@ async function syncPlayers(season: number, leagueTeamApiIds: Set<number>) {
     await prisma.player.createMany({ data: appearances.map(({ player }) => player), skipDuplicates: true });
     const players = await prisma.player.findMany({
       where: { apiId: { in: appearances.map(({ player }) => player.apiId) } },
-      select: { id: true, apiId: true },
+      select: { id: true, apiId: true, isCoach: true },
     });
-    const playerIds = toIdMap(players);
+    const playerIds = toIdMap(players.filter(({ isCoach }) => !isCoach));
+    const coachIds = toIdMap(players.filter(({ isCoach }) => isCoach));
 
     await prisma.appearance.createMany({
       data: appearances.map(({ teamApiId, player, ...appearance }) => ({
         ...appearance,
         matchId: match.id,
-        playerId: getId(playerIds, player.apiId),
+        playerId: getId(player.isCoach ? coachIds : playerIds, player.apiId),
         teamId: getId(teamIds, teamApiId),
       })),
       skipDuplicates: true,

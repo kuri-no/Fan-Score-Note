@@ -7,6 +7,7 @@ import { getMatchWithPlayers } from '@/lib/dal/matches';
 import { formatDate } from '@/utils/dateFormat';
 
 const POSITIONS = [
+  { key: 'C', label: '監督' },
   { key: 'F', label: 'フォワード' },
   { key: 'M', label: 'ミッドフィルダー' },
   { key: 'D', label: 'ディフェンダー' },
@@ -51,7 +52,7 @@ export default async function MatchDetail({ params }: MatchDetailProps) {
       </div>
 
       <div className="mt-10">
-        <h2 className="text-2xl font-bold text-primary-dark max-md:text-xl">選手一覧</h2>
+        <h2 className="text-2xl font-bold text-primary-dark max-md:text-xl">メンバーを選ぶ</h2>
         {POSITIONS.map(({ key, label }) => {
           const players = match.players.filter(({ position }) => position === key);
           if (players.length === 0) return null;

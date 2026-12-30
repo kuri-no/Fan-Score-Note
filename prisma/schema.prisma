@@ -46,14 +46,17 @@ model Match {
   appearances Appearance[]
 }
 
-// 選手
+// 選手・監督
 // 移籍があるので所属チームは持たず、「その試合でのチーム」で表す
 model Player {
   id Int @id @default(autoincrement())
-  apiId Int @unique
+  apiId Int
+  isCoach Boolean @default(false)
   name String
   imageUrl String?
   appearances Appearance[]
+
+  @@unique([apiId, isCoach])
 }
 
 // 出場記録
