@@ -31,6 +31,7 @@ export type AppearanceData = {
   minutes: number;
   player: {
     apiId: number;
+    isCoach: boolean;
     name: string;
     imageUrl: string | null;
   };

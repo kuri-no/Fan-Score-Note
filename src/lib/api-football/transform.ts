@@ -30,6 +30,12 @@ export type ApiMatchPlayers = {
 // 現在のプランでは取れないデータを頼んだときのエラー
 export class PlanError extends Error {}
 
+// ApiMatchDetail
+export type ApiMatchDetail = {
+  players: ApiMatchPlayers[];
+  lineups: { team: { id: number }; coach: { id: number | null; name: string | null; photo: string | null } }[];
+};
+
 // extractResponse
 // API-Football は失敗しても HTTP 200（成功）を返すことがあるので、errors の中身で判断する
 export function extractResponse<T>({ errors, response }: ApiBody<T>): T[] {
@@ -62,8 +68,8 @@ export function toMatch({ fixture, league, teams, goals }: ApiMatch): MatchData 
 }
 
 // toAppearances
-export function toAppearances(teams: ApiMatchPlayers[]): AppearanceData[] {
-  return teams.flatMap(({ team, players }) =>
+export function toAppearances({ players: teams, lineups }: ApiMatchDetail): AppearanceData[] {
+  const players = teams.flatMap(({ team, players }) =>
     players.flatMap(({ player, statistics }) => {
       const games = statistics[0]?.games;
       if (!games || games.minutes === null) return [];
@@ -73,8 +79,23 @@ export function toAppearances(teams: ApiMatchPlayers[]): AppearanceData[] {
         position: games.position,
         isStarter: !games.substitute,
         minutes: games.minutes,
-        player: { apiId: player.id, name: player.name, imageUrl: player.photo },
+        player: { apiId: player.id, isCoach: false, name: player.name, imageUrl: player.photo },
       };
     }),
   );
+
+  const coaches = lineups.flatMap(({ team, coach }) => {
+    const hasPlayers = players.some(({ teamApiId }) => teamApiId === team.id);
+    if (!hasPlayers || coach.id === null || coach.name === null) return [];
+
+    return {
+      teamApiId: team.id,
+      position: 'C',
+      isStarter: true,
+      minutes: 0,
+      player: { apiId: coach.id, isCoach: true, name: coach.name, imageUrl: coach.photo },
+    };
+  });
+
+  return [...players, ...coaches];
 }

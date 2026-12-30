@@ -1,5 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { type ApiMatch, type ApiMatchPlayers, extractResponse, PlanError, toAppearances, toMatch, toMatchStatus } from './transform';
+import {
+  type ApiMatch,
+  type ApiMatchDetail,
+  type ApiMatchPlayers,
+  extractResponse,
+  PlanError,
+  toAppearances,
+  toMatch,
+  toMatchStatus,
+} from './transform';
 
 // ApiMatch
 const apiMatch: ApiMatch = {
@@ -18,6 +27,12 @@ function createPlayer(id: number, minutes: number | null, substitute: boolean): 
     player: { id, name: `選手${id}`, photo: `https://media.api-sports.io/football/players/${id}.png` },
     statistics: [{ games: { minutes, position: 'M', substitute } }],
   };
+}
+
+// createLineup
+function createLineup(teamId: number, coachId: number | null): ApiMatchDetail['lineups'][number] {
+  const name = coachId === null ? null : `監督${coachId}`;
+  return { team: { id: teamId }, coach: { id: coachId, name, photo: null } };
 }
 
 // extractResponse
@@ -79,19 +94,47 @@ describe('toMatch', () => {
 // toAppearances
 describe('toAppearances', () => {
   test('先発と途中出場だけを残し、出場しなかった控えを除く', () => {
-    const appearances = toAppearances([
-      { team: { id: 33 }, players: [createPlayer(1, 90, false), createPlayer(2, 1, true), createPlayer(3, null, true)] },
-      { team: { id: 36 }, players: [createPlayer(4, 90, false)] },
-    ]);
+    const appearances = toAppearances({
+      players: [
+        { team: { id: 33 }, players: [createPlayer(1, 90, false), createPlayer(2, 1, true), createPlayer(3, null, true)] },
+        { team: { id: 36 }, players: [createPlayer(4, 90, false)] },
+      ],
+      lineups: [],
+    });
 
     expect(appearances).toEqual([
-      expect.objectContaining({ teamApiId: 33, isStarter: true, minutes: 90, player: expect.objectContaining({ apiId: 1 }) }),
+      expect.objectContaining({ teamApiId: 33, isStarter: true, minutes: 90, player: expect.objectContaining({ apiId: 1, isCoach: false }) }),
       expect.objectContaining({ teamApiId: 33, isStarter: false, minutes: 1, player: expect.objectContaining({ apiId: 2 }) }),
       expect.objectContaining({ teamApiId: 36, isStarter: true, minutes: 90, player: expect.objectContaining({ apiId: 4 }) }),
     ]);
   });
 
-  test('試合直後でデータが空なら、空の配列を返す', () => {
-    expect(toAppearances([])).toEqual([]);
+  test('監督を、ポジション C の出場記録として選手の後ろに足す', () => {
+    const appearances = toAppearances({
+      players: [{ team: { id: 33 }, players: [createPlayer(1, 90, false)] }],
+      lineups: [createLineup(33, 1)],
+    });
+
+    expect(appearances).toHaveLength(2);
+    expect(appearances[1]).toEqual({
+      teamApiId: 33,
+      position: 'C',
+      isStarter: true,
+      minutes: 0,
+      player: { apiId: 1, isCoach: true, name: '監督1', imageUrl: null },
+    });
+  });
+
+  test('監督のデータがない試合でも、選手は返す', () => {
+    const appearances = toAppearances({
+      players: [{ team: { id: 33 }, players: [createPlayer(1, 90, false)] }],
+      lineups: [createLineup(33, null)],
+    });
+
+    expect(appearances).toEqual([expect.objectContaining({ position: 'M' })]);
+  });
+
+  test('試合直後で選手のデータが空なら、監督がいても空の配列を返す', () => {
+    expect(toAppearances({ players: [], lineups: [createLineup(33, 1)] })).toEqual([]);
   });
 });

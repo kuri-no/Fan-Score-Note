@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Loading from '@/components/Loading';
+import Loading from '@/components/LoadingSpinner';
 
 type PageButtonProps = {
   href?: string;

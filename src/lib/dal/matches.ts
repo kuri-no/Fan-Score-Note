@@ -5,6 +5,8 @@ import { requireUser } from '@/lib/dal/auth';
 import { prisma } from '@/lib/prisma';
 import { LEAGUE_IDS } from '@/lib/sync';
 
+const teamSelect = { select: { id: true, name: true, imageUrl: true } };
+
 export const toLeagueSlug = (name: string) => name.toLowerCase().replaceAll(' ', '');
 
 export async function getLatestSeason() {
@@ -24,7 +26,6 @@ export async function getTeamWithMatches(teamId: number) {
   const season = await getLatestSeason();
   if (season === null) return null;
 
-  const teamSelect = { select: { id: true, name: true, imageUrl: true } };
   const [team, league, matches] = await Promise.all([
     prisma.team.findUnique({ where: { id: teamId }, ...teamSelect }),
     prisma.competition.findFirst({
@@ -48,4 +49,35 @@ export async function getTeamWithMatches(teamId: number) {
   if (!team || !league) return null;
 
   return { ...team, leagueSlug: toLeagueSlug(league.name), season, matches };
+}
+
+export async function getMatchWithPlayers(matchId: number, teamId: number) {
+  await requireUser();
+
+  if (!z.int32().safeParse(matchId).success || !z.int32().safeParse(teamId).success) return null;
+
+  const match = await prisma.match.findUnique({
+    where: { id: matchId },
+    select: {
+      id: true,
+      kickoffAt: true,
+      homeScore: true,
+      awayScore: true,
+      competition: { select: { name: true } },
+      homeTeam: teamSelect,
+      awayTeam: teamSelect,
+      appearances: {
+        where: { teamId },
+        orderBy: [{ isStarter: 'desc' }, { id: 'asc' }],
+        select: { position: true, player: { select: { id: true, name: true, imageUrl: true } } },
+      },
+    },
+  });
+  if (!match || match.appearances.length === 0) return null;
+
+  const { appearances, ...matchInfo } = match;
+  const players = appearances.map(({ position, player }) => ({ ...player, position }));
+  const team = match.homeTeam.id === teamId ? match.homeTeam : match.awayTeam;
+
+  return { ...matchInfo, team, players };
 }
