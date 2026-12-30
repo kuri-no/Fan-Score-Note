@@ -18,12 +18,12 @@ export default async function TeamsDetail({ params }: TeamsDetailProps) {
     <Inner>
       <BackLink href={`/teams/?league=${team.leagueSlug}`} text="チーム一覧" />
 
-      <div className="flex items-center gap-4 mt-8 max-md:mt-6">
+      <div className="flex items-center gap-4 mt-8">
         <div className="grid place-items-center shrink-0 size-16 rounded-full">
           <Image src={team.imageUrl} className="size-16 object-contain" width={64} height={64} alt="" unoptimized />
         </div>
         <div>
-          <h1 className="text-[32px] leading-tight font-bold font-en text-primary-dark max-md:text-2xl">{team.name}</h1>
+          <h1 className="text-3xl leading-tight font-bold font-en text-primary-dark max-md:text-2xl">{team.name}</h1>
           <p className="mt-1 text-sm text-muted">
             {team.season}-{String(team.season + 1).slice(-2)} シーズン
           </p>
@@ -31,7 +31,7 @@ export default async function TeamsDetail({ params }: TeamsDetailProps) {
       </div>
 
       {team.matches.length > 0 ? (
-        <ul className="grid gap-2 mt-8">
+        <ul className="grid gap-2 mt-6">
           {team.matches.map(({ id, kickoffAt, competition, homeTeam, awayTeam, homeScore, awayScore }) => {
             const isHome = homeTeam.id === team.id;
 
@@ -43,14 +43,14 @@ export default async function TeamsDetail({ params }: TeamsDetailProps) {
                   competition={competition.name}
                   opponent={isHome ? awayTeam : homeTeam}
                   isHome={isHome}
-                  score={isHome ? `${homeScore} - ${awayScore}` : `${awayScore} - ${homeScore}`}
+                  score={`${homeScore} - ${awayScore}`}
                 />
               </li>
             );
           })}
         </ul>
       ) : (
-        <p className="mt-8 text-muted">試合のデータがまだありません</p>
+        <p className="mt-6 text-muted">試合のデータがまだありません</p>
       )}
     </Inner>
   );

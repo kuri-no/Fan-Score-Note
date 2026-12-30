@@ -14,7 +14,7 @@ export default async function Teams({ searchParams }: TeamsProps) {
 
   return (
     <Inner>
-      <h1 className="text-[32px] leading-tight font-bold text-primary-dark">チームを選ぶ</h1>
+      <h1 className="text-3xl leading-tight font-bold text-primary-dark">チームを選ぶ</h1>
       <p className="mt-2 text-muted">採点したい試合のチームを選んでください</p>
 
       {selectedLeague && (
