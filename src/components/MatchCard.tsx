@@ -23,11 +23,11 @@ export default function MatchCard({ href, kickoffAt, competition, opponent, isHo
         </p>
         <p className="text-xs text-muted transition-colors duration-400 ease-base group-hover:text-white">{competition}</p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="grid grid-cols-[auto_auto_1fr_auto] items-center gap-2">
         <Image src={opponent.imageUrl} className="size-8 object-contain" width={32} height={32} alt="" unoptimized />
         <p className="text-sm font-bold font-en transition-colors duration-400 ease-base group-hover:text-white">{opponent.name}</p>
-        <p className="grid place-items-center shrink-0 size-6 rounded-sm bg-bg-dark text-xs font-bold font-en text-muted">{isHome ? 'H' : 'A'}</p>
-        <p className="shrink-0 ml-auto text-xl font-bold font-en transition-colors duration-400 ease-base group-hover:text-white">{score}</p>
+        <p className="grid place-items-center size-6 rounded-sm bg-bg-dark text-xs font-bold font-en text-muted">{isHome ? 'H' : 'A'}</p>
+        <p className="text-xl font-bold font-en whitespace-nowrap transition-colors duration-400 ease-base group-hover:text-white">{score}</p>
       </div>
     </Link>
   );
