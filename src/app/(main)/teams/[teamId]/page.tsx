@@ -8,11 +8,11 @@ import { getTeamWithMatches } from '@/lib/dal/matches';
 
 const INITIAL_COUNT = 20;
 
-type TeamsDetailProps = {
+type TeamDetailProps = {
   params: Promise<{ teamId: string }>;
 };
 
-export default async function TeamsDetail({ params }: TeamsDetailProps) {
+export default async function TeamsDetail({ params }: TeamDetailProps) {
   const { teamId } = await params;
   const team = await getTeamWithMatches(Number(teamId));
   if (!team) notFound();
