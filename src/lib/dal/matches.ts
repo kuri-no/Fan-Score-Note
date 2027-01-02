@@ -5,7 +5,7 @@ import { requireUser } from '@/lib/dal/auth';
 import { prisma } from '@/lib/prisma';
 import { LEAGUE_IDS } from '@/lib/sync';
 
-const teamSelect = { select: { id: true, name: true, imageUrl: true } };
+export const teamSelect = { select: { id: true, name: true, imageUrl: true } };
 
 export const toLeagueSlug = (name: string) => name.toLowerCase().replaceAll(' ', '');
 
