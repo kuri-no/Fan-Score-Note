@@ -21,8 +21,8 @@ export default function PlayerCard({ href, name, imageUrl, score }: PlayerCardPr
       {score !== undefined && (
         <div className="flex items-center gap-2">
           {/* TODO: 点数による色の切り替えは、チケット 15 で点数をつなぐときに入れる */}
-          <p className="px-2 py-1 rounded-full bg-primary-pale text-xs font-bold text-primary">採点済み</p>
           <p className="px-2 py-1 rounded-full bg-score-top text-sm font-bold font-en text-white">{score.toFixed(1)}</p>
+          <p className="px-2 py-1 rounded-full bg-primary-pale text-xs font-bold text-primary">採点済み</p>
         </div>
       )}
     </Link>
