@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { requireUser } from '@/lib/dal/auth';
 import { teamSelect } from '@/lib/dal/matches';
 import { prisma } from '@/lib/prisma';
+import type { RatingInput } from '@/lib/validation/rating';
 
 export async function getAppearance(teamId: number, matchId: number, playerId: number) {
   await requireUser();
@@ -43,4 +44,14 @@ export async function getRating(teamId: number, matchId: number, playerId: numbe
   });
 
   return { ...appearance, rating };
+}
+
+export async function upsertRating(matchId: number, playerId: number, { score, attack, defense, comment }: RatingInput) {
+  const userId = await requireUser();
+
+  await prisma.rating.upsert({
+    where: { userId_playerId_matchId: { userId, playerId, matchId } },
+    create: { userId, playerId, matchId, score, attack, defense, comment },
+    update: { score, attack, defense, comment },
+  });
 }

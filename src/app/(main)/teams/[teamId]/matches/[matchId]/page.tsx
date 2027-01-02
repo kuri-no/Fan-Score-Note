@@ -61,15 +61,9 @@ export default async function MatchDetail({ params }: MatchDetailProps) {
             <section key={key} className="mt-4">
               <h3 className="text-sm font-bold text-muted">{label}</h3>
               <ul className="grid gap-2 mt-2">
-                {players.map(({ id, name, imageUrl }) => (
+                {players.map(({ id, name, imageUrl, score }) => (
                   <li key={id}>
-                    {/* TODO: score は仮の値（FW だけ採点済み）。チケット 15 で自分の採点に置き換える */}
-                    <PlayerCard
-                      href={`/teams/${match.team.id}/matches/${match.id}/players/${id}/`}
-                      name={name}
-                      imageUrl={imageUrl}
-                      score={key === 'F' ? 8 : undefined}
-                    />
+                    <PlayerCard href={`/teams/${match.team.id}/matches/${match.id}/players/${id}/`} name={name} imageUrl={imageUrl} score={score} />
                   </li>
                 ))}
               </ul>

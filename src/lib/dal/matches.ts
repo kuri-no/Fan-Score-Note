@@ -52,7 +52,7 @@ export async function getTeamWithMatches(teamId: number) {
 }
 
 export async function getMatchWithPlayers(matchId: number, teamId: number) {
-  await requireUser();
+  const userId = await requireUser();
 
   if (!z.int32().safeParse(matchId).success || !z.int32().safeParse(teamId).success) return null;
 
@@ -71,12 +71,14 @@ export async function getMatchWithPlayers(matchId: number, teamId: number) {
         orderBy: [{ isStarter: 'desc' }, { id: 'asc' }],
         select: { position: true, player: { select: { id: true, name: true, imageUrl: true } } },
       },
+      ratings: { where: { userId }, select: { playerId: true, score: true } },
     },
   });
   if (!match || match.appearances.length === 0) return null;
 
-  const { appearances, ...matchInfo } = match;
-  const players = appearances.map(({ position, player }) => ({ ...player, position }));
+  const { appearances, ratings, ...matchInfo } = match;
+  const scores = new Map(ratings.map(({ playerId, score }) => [playerId, score]));
+  const players = appearances.map(({ position, player }) => ({ ...player, position, score: scores.get(player.id) }));
   const team = match.homeTeam.id === teamId ? match.homeTeam : match.awayTeam;
 
   return { ...matchInfo, team, players };

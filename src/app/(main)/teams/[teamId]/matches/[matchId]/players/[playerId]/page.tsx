@@ -56,7 +56,7 @@ export default async function Rating({ params }: RatingProps) {
 
       <div className="mt-8 max-md:mt-6">
         <h1 className="text-2xl font-bold text-primary-dark">採点する</h1>
-        <RatingForm />
+        <RatingForm teamId={team.id} matchId={match.id} playerId={player.id} defaultValues={rating.rating} />
       </div>
     </Inner>
   );
