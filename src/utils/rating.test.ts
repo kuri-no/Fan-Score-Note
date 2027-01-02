@@ -1,18 +1,18 @@
 import { describe, expect, test } from 'vitest';
-import { getScoreLevel } from './rating';
+import { getScoreColor } from './rating';
 
-describe('getScoreLevel', () => {
-  test('採点したスコアを4段階に振り分ける', () => {
-    expect(getScoreLevel(5)).toBe('low');
-    expect(getScoreLevel(5.5)).toBe('low');
-    expect(getScoreLevel(6)).toBe('mid');
-    expect(getScoreLevel(6.5)).toBe('mid');
-    expect(getScoreLevel(7)).toBe('mid');
-    expect(getScoreLevel(7.5)).toBe('good');
-    expect(getScoreLevel(8)).toBe('good');
-    expect(getScoreLevel(8.5)).toBe('good');
-    expect(getScoreLevel(9)).toBe('top');
-    expect(getScoreLevel(9.5)).toBe('top');
-    expect(getScoreLevel(10)).toBe('top');
+describe('getScoreColor', () => {
+  test('採点したスコアを4段階の色に振り分ける', () => {
+    expect(getScoreColor(5)).toBe('bg-score-low');
+    expect(getScoreColor(5.5)).toBe('bg-score-low');
+    expect(getScoreColor(6)).toBe('bg-score-mid');
+    expect(getScoreColor(6.5)).toBe('bg-score-mid');
+    expect(getScoreColor(7)).toBe('bg-score-mid');
+    expect(getScoreColor(7.5)).toBe('bg-score-good');
+    expect(getScoreColor(8)).toBe('bg-score-good');
+    expect(getScoreColor(8.5)).toBe('bg-score-good');
+    expect(getScoreColor(9)).toBe('bg-score-top');
+    expect(getScoreColor(9.5)).toBe('bg-score-top');
+    expect(getScoreColor(10)).toBe('bg-score-top');
   });
 });
