@@ -26,8 +26,8 @@ export default function PageButton({ href, text, variant, className, type = 'but
 
   return (
     <button type={type} disabled={disabled || loading} aria-busy={loading} onClick={onClick} className={buttonClassName}>
-      {loading && <Loading />}
       {text}
+      {loading && <Loading />}
     </button>
   );
 }
