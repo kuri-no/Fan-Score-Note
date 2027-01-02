@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { login } from '@/actions/auth';
 import PageButton from '@/components/button/PageButton';
 import PageLink from '@/components/PageLink';
-import { type LoginInput, loginSchema } from '@/lib/validations/auth';
+import { type LoginInput, loginSchema } from '@/lib/validation/auth';
 
 export default function LoginForm() {
   const {
