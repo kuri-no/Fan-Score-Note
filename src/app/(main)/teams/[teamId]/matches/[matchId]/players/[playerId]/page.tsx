@@ -43,7 +43,7 @@ export default async function Rating({ params }: RatingProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 mt-6">
+        <div className="flex items-center gap-3 mt-6 max-md:mt-4">
           <div className="shrink-0 size-12 rounded-full bg-bg-dark overflow-hidden">
             {player.imageUrl && <Image src={player.imageUrl} className="size-full object-cover" width={48} height={48} alt="" unoptimized />}
           </div>
@@ -54,7 +54,7 @@ export default async function Rating({ params }: RatingProps) {
         </div>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8 max-md:mt-6">
         <h1 className="text-2xl font-bold text-primary-dark">採点する</h1>
         <RatingForm />
       </div>
